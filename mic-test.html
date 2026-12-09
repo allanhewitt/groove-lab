@@ -6,8 +6,8 @@
 
 #chordGrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin:14px 0}.chordCell{min-width:0;display:flex;flex-direction:column;align-items:stretch;border:1px solid #444d57;border-radius:7px;background:#292f36;padding:4px}.chordCell span{font-size:10px;color:var(--muted);text-align:center}.chordCell input{font:inherit;font-size:16px;min-width:0;width:100%;height:36px;padding:0 2px;text-align:center;background:transparent;color:var(--fg);border:0;outline:none}.chordCell:focus-within{border-color:var(--accent)}.chordCell.current{background:#49623c;outline:2px solid var(--accent)}.chordCell.outside{opacity:.45}.chordCell.invalid{border-color:#ef8c82}.chordCell input:focus{outline:none}.harmonyControls{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.harmonyControls .field{min-width:110px}.harmonyControls select{min-width:0}.harmonyControls input[type=range]{min-width:0}.testTag{font-size:12px;color:var(--accent)}.track{position:sticky;left:0;z-index:2;background:var(--panel)}@media(max-width:650px){.transport{width:100%}.transport button,.actions button{min-height:44px}.actions button{flex:1 1 auto}.field input,.field select{font-size:16px;min-height:44px}.field{min-width:0;flex:1 1 42%}.step{height:44px}.chordCell{padding:2px}.chordCell input{font-size:16px;height:36px}#chordGrid{gap:3px}.bank button{min-width:44px;min-height:44px}}
 </style></head><body><main>
-<div class="head"><div><h1>Groove Lab <span class="testTag">MICROPHONE TEST 2</span></h1><p>A small drum machine for open-ended playing.</p></div><div class="transport"><button id="play" class="primary big">▶ Play</button><button id="stop" class="big">■ Stop</button><button id="audioCheck" type="button">Test sound</button><span id="audioStatus" role="status" style="flex-basis:100%;font-size:13px">Audio ready to start</span></div></div>
-<section class="panel"><div class="sectionhead"><h2>Microphone recorder</h2><span id="recStatus" role="status" class="status">Ready</span></div><div class="controls"><button id="recStart" class="primary">Record</button><button id="recStop" disabled>Stop recording</button><div class="field"><label for="micLevel">Microphone mix level</label><input id="micLevel" type="range" min="0" max="100" value="75"></div></div><p class="footer">Use wired headphones if possible. Microphone monitoring is disabled to prevent feedback. Record starts the groove if stopped. Maximum five minutes per take. Keep this page open. Recordings stay on this device until you save or share them.</p><div id="recResults" hidden><p>Full mix</p><audio id="mixPreview" controls preload="metadata" style="width:100%"></audio><p>Microphone only</p><audio id="micPreview" controls preload="metadata" style="width:100%"></audio><div class="actions"><button id="saveMix">Save mix WAV</button><button id="saveMic">Save mic WAV</button></div></div></section><section class="panel"><div class="controls"><div class="field"><label for="kit">Drum kit</label><select id="kit"><option value="classic">Classic</option><option value="linn">Linn-inspired</option><option value="soft">Soft</option><option value="tr808">808-inspired</option><option value="tr909">909-inspired</option><option value="acoustic">Acoustic-inspired</option><option value="lofi">Lo-fi</option><option value="industrial">Industrial</option><option value="ambient">Ambient</option></select></div><div class="field"><label for="bpm">Tempo (BPM)</label><input id="bpm" type="number" min="30" max="280" value="100" inputmode="numeric"></div><div class="field"><label for="swing">Swing <span id="swingVal">0%</span></label><input id="swing" type="range" min="0" max="65" value="0"></div><div class="field"><label for="volume">Volume <span id="volumeVal">65%</span></label><input id="volume" type="range" min="0" max="100" value="65"></div><div class="field"><label for="human">Humanise <span id="humanVal">15%</span></label><input id="human" type="range" min="0" max="100" value="15"></div></div></section>
+<div class="head"><div><h1>Groove Lab <span class="testTag">MICROPHONE TEST 3</span></h1><p>A small drum machine for open-ended playing.</p></div><div class="transport"><button id="play" class="primary big">▶ Play</button><button id="stop" class="big">■ Stop</button><button id="audioCheck" type="button">Test sound</button><span id="audioStatus" role="status" style="flex-basis:100%;font-size:13px">Audio ready to start</span></div></div>
+<section class="panel"><div class="sectionhead"><h2>Microphone recorder</h2><span id="recStatus" role="status" class="status">Ready</span></div><div class="controls"><button id="recStart" class="primary">Record</button><button id="recStop" disabled>Stop recording</button><div class="field"><label for="micLevel">Vocal boost <span id="micDb">+12 dB</span></label><input id="micLevel" type="range" min="-12" max="30" step="1" value="12"></div></div><p class="footer">Use wired headphones if possible. Microphone monitoring is disabled to prevent feedback. Record starts the groove if stopped. Maximum five minutes per take. Keep this page open. Recordings stay on this device until you save or share them.</p><div id="recResults" hidden><div class="controls"><div class="field"><label for="micOffset">Move vocal earlier (ms)</label><input id="micOffset" type="number" min="-500" max="500" step="10" value="80"></div><div class="field"><label for="backingDb">Backing level in mix (dB)</label><input id="backingDb" type="number" min="-30" max="0" step="1" value="-6"></div><button id="remix">Apply mix adjustments</button></div><p class="footer">Adjust vocal boost, timing and backing level after recording, then apply. Positive timing moves the vocal earlier. Use headphones to prevent backing bleed.</p><p>Full mix</p><audio id="mixPreview" controls preload="metadata" style="width:100%"></audio><p>Microphone only</p><audio id="micPreview" controls preload="metadata" style="width:100%"></audio><div class="actions"><button id="saveMix">Save mix WAV</button><button id="saveMic">Save mic WAV</button></div></div></section><section class="panel"><div class="controls"><div class="field"><label for="kit">Drum kit</label><select id="kit"><option value="classic">Classic</option><option value="linn">Linn-inspired</option><option value="soft">Soft</option><option value="tr808">808-inspired</option><option value="tr909">909-inspired</option><option value="acoustic">Acoustic-inspired</option><option value="lofi">Lo-fi</option><option value="industrial">Industrial</option><option value="ambient">Ambient</option></select></div><div class="field"><label for="bpm">Tempo (BPM)</label><input id="bpm" type="number" min="30" max="280" value="100" inputmode="numeric"></div><div class="field"><label for="swing">Swing <span id="swingVal">0%</span></label><input id="swing" type="range" min="0" max="65" value="0"></div><div class="field"><label for="volume">Volume <span id="volumeVal">65%</span></label><input id="volume" type="range" min="0" max="100" value="65"></div><div class="field"><label for="human">Humanise <span id="humanVal">15%</span></label><input id="human" type="range" min="0" max="100" value="15"></div></div></section>
 <section class="panel"><div class="sectionhead"><h2>Chord progression</h2><button id="harmonyToggle" type="button" aria-pressed="true" class="primary">Harmony: ON</button><span class="status" id="harmonyStatus">Ready</span></div>
 <div class="harmonyControls"><div class="field"><label for="bars">Loop length (bars)</label><input id="bars" type="number" min="1" max="64" value="8" inputmode="numeric"></div><div class="field"><label for="padVol">Pad <span id="padVolVal">50%</span></label><input id="padVol" type="range" min="0" max="100" value="50"></div><div class="field"><label for="bassVol">Bass <span id="bassVolVal">45%</span></label><input id="bassVol" type="range" min="0" max="100" value="45"></div><div class="field"><label for="bassMode">Bass pattern</label><select id="bassMode"><option value="hold">Sustained</option><option value="quarter">Quarter notes</option><option value="eighth">Eighth notes</option><option value="sync">Syncopated</option></select></div><div class="field"><label for="voicing">Pad voicing</label><select id="voicing"><option value="smooth">Smooth</option><option value="close">Close</option><option value="open">Open</option></select></div></div>
 <div id="chordGrid"></div><div class="actions" style="margin-top:0"><button id="demoChords">Example progression</button><button id="clearChords">Clear chords</button><button id="saveChords">Export chords</button><button id="loadChords">Import chords</button><input id="chordFile" type="file" accept=".json,application/json" hidden></div><p class="footer">One chord per bar. Empty cells carry the previous chord forward; a dash (–) or N.C. is a rest. Enter e.g. G, Em7, Cmaj9, Dsus4, D/F#. Dimmed bars are outside the loop. Set drum volume to zero for harmony only.</p><p class="footer" id="chordError" role="status"></p></section>
@@ -208,6 +208,25 @@ $('exportWav').onclick=exportWav;for(const id of ['wavRepeats','wavEnding','bpm'
 
 let take=null,requesting=false,results=null,previewUrls=[];
 const statusRec=s=>{$('recStatus').textContent=s};
+const dbGain=db=>Math.pow(10,db/20);
+let remixing=false;
+async function remixTake(){
+ if(!results||remixing)return;remixing=true;$('remix').disabled=true;$('saveMix').disabled=true;$('saveMic').disabled=true;
+ try{
+ statusRec('Preparing aligned mix…');
+ const data=results;
+ if(!data.decoded){const [back,mic]=await Promise.all([ctx.decodeAudioData(await data.backing.arrayBuffer()),ctx.decodeAudioData(await data.rawMic.arrayBuffer())]);data.decoded={back,mic}}
+ const {back,mic}=data.decoded,rate=back.sampleRate,frames=back.length,offset=Math.round(clamp(Number($('micOffset').value)||0,-500,500)*rate/1000),mg=dbGain(val('micLevel')),bg=dbGain(clamp(Number($('backingDb').value)||0,-30,0));
+ const vocal=ctx.createBuffer(1,frames,rate),mix=ctx.createBuffer(2,frames,rate),v=vocal.getChannelData(0),m=mic.getChannelData(0),ratio=mic.sampleRate/rate;
+ for(let i=0;i<frames;i++){const j=(i+offset)*ratio,k=Math.floor(j),f=j-k;v[i]=k>=0&&k<m.length-1?(m[k]*(1-f)+m[k+1]*f)*mg:0}
+ for(let c=0;c<2;c++){const out=mix.getChannelData(c),b=back.getChannelData(Math.min(c,back.numberOfChannels-1));for(let i=0;i<frames;i++)out[i]=b[i]*bg+v[i]}
+ data.mix=encodeWav(mix,.008);data.mic=encodeWav(vocal,.008);
+ $('mixPreview').pause();$('micPreview').pause();for(const u of previewUrls)URL.revokeObjectURL(u);
+ previewUrls=[URL.createObjectURL(data.mix),URL.createObjectURL(data.mic)];$('mixPreview').src=previewUrls[0];$('micPreview').src=previewUrls[1];
+ statusRec('Mix ready · vocal '+$('micLevel').value+' dB · advance '+offset/rate*1000+' ms');
+ }finally{remixing=false;$('remix').disabled=false;$('saveMix').disabled=false;$('saveMic').disabled=false}
+}
+$('remix').onclick=()=>remixTake().catch(e=>statusRec('Mix adjustment failed: '+e.message));
 function recorderFor(stream){
  const types=['audio/mp4','audio/webm;codecs=opus','audio/webm'];
  for(const mimeType of types){if(MediaRecorder.isTypeSupported?.(mimeType)){try{return new MediaRecorder(stream,{mimeType})}catch(e){}}}
@@ -236,13 +255,13 @@ async function finishTake(){
  const [mix,mic]=await Promise.all(t.promises);
  if(!mix.size||!mic.size)throw Error('Empty recording; please try again');
  for(const u of previewUrls)URL.revokeObjectURL(u);
- results={mix,mic};previewUrls=[URL.createObjectURL(mix),URL.createObjectURL(mic)];
- $('mixPreview').src=previewUrls[0];$('micPreview').src=previewUrls[1];$('recResults').hidden=false;statusRec('Take ready');
- }catch(e){statusRec('Recording failed: '+e.message)}
+ results={backing:mix,rawMic:mic,mix,mic};await remixTake();
+ $('recResults').hidden=false;statusRec('Take ready · adjust mix and timing as needed');
+ }catch(e){$('recResults').hidden=true;statusRec('Recording or mix preparation failed: '+e.message)}
  finally{disposeTake(t);take=null;$('recStart').disabled=false}
 }
 async function startTake(){
- if(take||requesting)return;requesting=true;$('recStart').disabled=true;let stream=null,t=null;
+ if(take||requesting||remixing)return;requesting=true;$('recStart').disabled=true;let stream=null,t=null;
  try{
  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw Error('Microphone recording is not available in this browser');
  $('mixPreview').pause();$('micPreview').pause();
@@ -252,8 +271,8 @@ async function startTake(){
  if(document.hidden)throw Error('Keep Groove Lab visible while recording');
  if(ctx.state!=='running')await ctx.resume();
  const source=ctx.createMediaStreamSource(stream),gain=ctx.createGain(),mixDest=ctx.createMediaStreamDestination(),micDest=ctx.createMediaStreamDestination();
- gain.gain.value=Number($('micLevel').value)/100;
- source.connect(micDest);source.connect(gain);gain.connect(mixDest);compressor.connect(mixDest);
+ gain.gain.value=1;
+ source.connect(micDest);compressor.connect(mixDest);
  t={stream,source,gain,mixDest,micDest,compressor,recorders:[],promises:[]};take=t;
  t.recorders=[recorderFor(mixDest.stream),recorderFor(micDest.stream)];
  t.promises=t.recorders.map(collect);for(const p of t.promises)p.catch(()=>{if(take===t&&!t.finishing)finishTake()});
@@ -273,15 +292,15 @@ async function startTake(){
 }
 async function saveTake(kind){
  if(!results)return;const button=$(kind==='mix'?'saveMix':'saveMic');button.disabled=true;
- let blob=results[kind],ext=blob.type.includes('mp4')?'m4a':blob.type.includes('webm')?'webm':'audio';
- try{statusRec('Preparing WAV…');await audio();const decoded=await ctx.decodeAudioData(await blob.arrayBuffer());blob=encodeWav(decoded,.008);ext='wav';statusRec('WAV ready')}
+ let blob=results[kind],ext=blob.type.includes('wav')?'wav':blob.type.includes('mp4')?'m4a':blob.type.includes('webm')?'webm':'audio';
+ try{if(ext!=='wav'){statusRec('Preparing WAV…');await audio();const decoded=await ctx.decodeAudioData(await blob.arrayBuffer());blob=encodeWav(decoded,.008);ext='wav';statusRec('WAV ready')}}
  catch(e){statusRec('WAV conversion unavailable; saving original '+ext+' recording')}
  try{const name='groove-lab-'+kind+'-'+new Date().toISOString().replace(/[:.]/g,'-')+'.'+ext;const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}finally{button.disabled=false}
 }
 $('audioCheck').onclick=async()=>{try{$('audioStatus').textContent='Testing audio…';await audio();const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.frequency.value=440;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.15,t+.02);g.gain.linearRampToValueAtTime(0,t+.35);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.36);o.onended=()=>{o.disconnect();g.disconnect()};$('audioStatus').textContent='Test tone sent · audio '+ctx.state}catch(e){$('audioStatus').textContent='Audio test error: '+e.message}};
 window.addEventListener('error',e=>{$('audioStatus').textContent='App error: '+e.message});
 $('recStart').onclick=startTake;$('recStop').onclick=finishTake;
-$('micLevel').oninput=()=>{if(take)take.gain.gain.setTargetAtTime(Number($('micLevel').value)/100,ctx.currentTime,.02)};
+$('micLevel').oninput=()=>{$('micDb').textContent=(val('micLevel')>=0?'+':'')+val('micLevel')+' dB'};
 $('saveMix').onclick=()=>saveTake('mix');$('saveMic').onclick=()=>saveTake('mic');
 $('stop').addEventListener('click',()=>{if(take)finishTake()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&take)finishTake()});
