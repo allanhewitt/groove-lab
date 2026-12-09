@@ -1,6 +1,12 @@
 # Groove Lab
 A self-contained drum machine for exploratory playing. Eleven synthesized voices, seventeen rhythm generators, adjustable tempo and swing, editable sequencer, and eight local pattern memories. Nine synthesized drum kits (Classic, Linn-inspired, Soft, 808-inspired, 909-inspired, Acoustic-inspired, Lo-fi, Industrial and Ambient). Switch kits during playback; the selection is stored independently of rhythm patterns. These are approximations, not original drum machine samples. No samples or dependencies.
 
+## Harmony and audio export
+The 64-bar chord grid drives a soft pad and simple bass. Use Harmony On/Off to switch between full accompaniment and drums only. Pad and bass have independent levels, with selectable bass rhythm and voicing. Empty bars hold the preceding chord; enter N.C. for a rest. Export WAV renders the current loop, with repeat count and exact-length or release-tail options, as stereo 44.1 kHz 16-bit PCM (maximum five minutes). Humanisation is sampled anew for export. Existing drum memory and kit storage keys are retained. Chord progressions can be saved and imported separately.
+
+## Evolve
+Evolve moves, re-accents or removes existing hits instead of filling empty steps indiscriminately. Low density cannot increase hit counts; high density can add a limited number of hits up to a reference based on freshly generated patterns of the selected style. Percussion amount independently constrains growth. Variation controls mutation scope.
+
 ## Hosting
 Enable GitHub Pages in Settings > Pages > Deploy from a branch > main > /(root). The expected URL is https://allanhewitt.github.io/groove-lab/.
 
