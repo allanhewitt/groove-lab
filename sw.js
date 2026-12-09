@@ -1,4 +1,4 @@
-const CACHE='groove-lab-pwa-v1';
+const CACHE='groove-lab-pwa-v2';
 const ASSETS=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('groove-lab-pwa-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));

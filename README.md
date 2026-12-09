@@ -1,5 +1,5 @@
 # Groove Lab
-A self-contained drum machine for exploratory playing. Eleven synthesized voices, seventeen rhythm generators, adjustable tempo and swing, editable sequencer, and eight local pattern memories. No samples or dependencies.
+A self-contained drum machine for exploratory playing. Eleven synthesized voices, seventeen rhythm generators, adjustable tempo and swing, editable sequencer, and eight local pattern memories. Nine synthesized drum kits (Classic, Linn-inspired, Soft, 808-inspired, 909-inspired, Acoustic-inspired, Lo-fi, Industrial and Ambient). Switch kits during playback; the selection is stored independently of rhythm patterns. These are approximations, not original drum machine samples. No samples or dependencies.
 
 ## Hosting
 Enable GitHub Pages in Settings > Pages > Deploy from a branch > main > /(root). The expected URL is https://allanhewitt.github.io/groove-lab/.
